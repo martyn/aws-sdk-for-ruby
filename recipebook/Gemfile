@@ -1,6 +1,6 @@
 # Copyright 2011-2012 Amazon.com, Inc. or its affiliates. All Rights Reserved.
 
-source 'http://rubygems.org'
+source 'https://rubygems.org'
 
 gem 'rails', '~> 3.0.6'
 gem 'aws-sdk', '~> 0.1.0'
