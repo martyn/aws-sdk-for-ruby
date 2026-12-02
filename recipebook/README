@@ -1,13 +1,16 @@
 == Recipe Book Sample Application ==
 
 This application demonstrates some of the features of the AWS SDK for Ruby. To
-run it, you must put your AWS credentials in a file named <tt>aws.yml</tt> in
-the <tt>RAILS_ROOT/config</tt> directory. For example:
+run it locally, set AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY for the SDK.
+You can also use the SDK's environment-specific <tt>config/aws.yml</tt>.
+For an existing flat configuration, nest its options under each Rails environment
+that uses them. For example:
 
-  access_key_id: MY_ACCESS_KEY
-  secret_access_key: MY_SECRET_KEY
+  development:
+    access_key_id: <%= ENV.fetch("AWS_ACCESS_KEY_ID") %>
+    secret_access_key: <%= ENV.fetch("AWS_SECRET_ACCESS_KEY") %>
 
-Once this file is in place, you can use the rails console to create the
+Once credentials are available, you can use the rails console to create the
 SimpleDB domain that the application will use:
 
   $ rails console
